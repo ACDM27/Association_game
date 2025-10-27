@@ -1,0 +1,476 @@
+/* 基础重置和移动端适配 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0a1428 0%, #1e3c72 100%);
+    color: #ffffff;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+}
+
+/* 屏幕管理 */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* 启动页样式 */
+.start-content {
+    text-align: center;
+    padding: 20px;
+}
+
+.game-title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: bold;
+    background: linear-gradient(45deg, #64b5f6, #42a5f5, #2196f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
+}
+
+.game-subtitle {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    color: #90caf9;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+.start-btn {
+    background: linear-gradient(45deg, #2196f3, #1976d2);
+    border: none;
+    color: white;
+    padding: 15px 40px;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+    min-height: 50px;
+    min-width: 150px;
+}
+
+.start-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 10px rgba(33, 150, 243, 0.5);
+}
+
+/* 关卡选择页 */
+.level-content {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.level-content h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    margin-bottom: 2rem;
+    color: #64b5f6;
+}
+
+.level-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.level-btn {
+    background: linear-gradient(45deg, #1976d2, #1565c0);
+    border: 2px solid #42a5f5;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 70px;
+}
+
+.level-btn.locked {
+    background: linear-gradient(45deg, #424242, #616161);
+    border-color: #757575;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.level-btn.active:active {
+    transform: scale(0.95);
+}
+
+.level-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.level-name {
+    font-size: 1.1rem;
+    flex: 1;
+    text-align: center;
+}
+
+/* 游戏主界面 */
+#gameScreen {
+    flex-direction: column;
+    padding: 0;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    width: 100%;
+    height: 60px;
+    z-index: 10;
+}
+
+.back-btn {
+    background: rgba(33, 150, 243, 0.2);
+    border: 1px solid #42a5f5;
+    color: #64b5f6;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:active {
+    transform: scale(0.9);
+    background: rgba(33, 150, 243, 0.4);
+}
+
+.level-info {
+    font-size: 1.1rem;
+    color: #64b5f6;
+    font-weight: bold;
+}
+
+.sensor-indicator {
+    font-size: 0.9rem;
+    color: #90caf9;
+}
+
+.sensor-indicator.active {
+    color: #00e676;
+    text-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+}
+
+/* 游戏画布容器 */
+.game-container {
+    flex: 1;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(100, 181, 246, 0.3);
+    border-radius: 10px;
+    max-width: 90vw;
+    max-height: 60vh;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* 控制面板 */
+.control-panel {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+.direction-controls {
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.direction-controls > *:first-child {
+    grid-column: 2;
+    justify-self: center;
+}
+
+.horizontal-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    grid-column: 1 / -1;
+}
+
+.direction-controls > *:last-child {
+    grid-column: 2;
+    justify-self: center;
+}
+
+.control-btn {
+    background: linear-gradient(45deg, #1976d2, #1565c0);
+    border: 2px solid #42a5f5;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+}
+
+.control-btn:active {
+    transform: scale(0.9);
+    box-shadow: 0 2px 10px rgba(33, 150, 243, 0.4);
+    background: linear-gradient(45deg, #2196f3, #1976d2);
+}
+
+.sensor-btn {
+    background: linear-gradient(45deg, #00acc1, #0097a7);
+    border-color: #26c6da;
+    font-size: 0.8rem;
+}
+
+.sensor-btn:active {
+    background: linear-gradient(45deg, #00bcd4, #00acc1);
+}
+
+.sensor-btn.scanning {
+    background: linear-gradient(45deg, #00e676, #00c853);
+    border-color: #69f0ae;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* 模态框 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 90vw;
+    border: 2px solid #42a5f5;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content h3 {
+    font-size: 1.5rem;
+    color: #64b5f6;
+    margin-bottom: 1rem;
+}
+
+.modal-content p {
+    margin-bottom: 1.5rem;
+    color: #90caf9;
+}
+
+.knowledge-tip {
+    background: rgba(0, 230, 118, 0.1);
+    border: 1px solid #00e676;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    color: #69f0ae;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.modal-btn {
+    background: linear-gradient(45deg, #2196f3, #1976d2);
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.modal-btn.secondary {
+    background: linear-gradient(45deg, #757575, #616161);
+}
+
+.modal-btn:active {
+    transform: scale(0.95);
+}
+
+/* 教程覆盖层 */
+.tutorial-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.tutorial-overlay.active {
+    display: flex;
+}
+
+.tutorial-content {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 85vw;
+    border: 2px solid #42a5f5;
+}
+
+.tutorial-content p {
+    margin-bottom: 20px;
+    color: #90caf9;
+    line-height: 1.5;
+}
+
+.tutorial-btn {
+    background: linear-gradient(45deg, #2196f3, #1976d2);
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tutorial-btn:active {
+    transform: scale(0.95);
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .control-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.3rem;
+    }
+    
+    .game-header {
+        padding: 8px 15px;
+        height: 50px;
+    }
+    
+    .control-panel {
+        padding: 15px;
+    }
+}
+
+@media (max-height: 600px) {
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .control-panel {
+        padding: 10px;
+    }
+}
+
+/* 动画效果 */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.success-glow {
+    animation: successGlow 2s ease-in-out;
+}
+
+@keyframes successGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.3) hue-rotate(120deg); }
+}

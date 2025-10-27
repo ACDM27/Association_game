@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>智能体导航挑战</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 启动页 -->
+    <div id="startScreen" class="screen active">
+        <div class="start-content">
+            <h1 class="game-title">智能体导航挑战</h1>
+            <p class="game-subtitle">体验智能体的感知与决策</p>
+            <button id="startBtn" class="start-btn">开始游戏</button>
+        </div>
+    </div>
+
+    <!-- 关卡选择页 -->
+    <div id="levelScreen" class="screen">
+        <div class="level-content">
+            <h2>选择关卡</h2>
+            <div class="level-grid">
+                <button class="level-btn active" data-level="1">
+                    <span class="level-number">1</span>
+                    <span class="level-name">基础移动</span>
+                </button>
+                <button class="level-btn locked" data-level="2">
+                    <span class="level-number">2</span>
+                    <span class="level-name">感知障碍</span>
+                </button>
+                <button class="level-btn locked" data-level="3">
+                    <span class="level-number">3</span>
+                    <span class="level-name">动态决策</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="gameScreen" class="screen">
+        <!-- 游戏信息栏 -->
+        <div class="game-header">
+            <button id="backBtn" class="back-btn">←</button>
+            <div class="level-info">
+                <span id="currentLevel">关卡 1</span>
+            </div>
+            <div class="sensor-indicator">
+                <span id="sensorStatus">传感器</span>
+            </div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <div class="game-container">
+            <canvas id="gameCanvas"></canvas>
+            <div id="gameOverlay" class="game-overlay"></div>
+        </div>
+
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <div class="direction-controls">
+                <button class="control-btn" id="upBtn" data-direction="up">↑</button>
+                <div class="horizontal-controls">
+                    <button class="control-btn" id="leftBtn" data-direction="left">←</button>
+                    <button class="control-btn sensor-btn" id="sensorBtn">扫描</button>
+                    <button class="control-btn" id="rightBtn" data-direction="right">→</button>
+                </div>
+                <button class="control-btn" id="downBtn" data-direction="down">↓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通关提示 -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h3>决策成功！</h3>
+            <p id="successMessage">恭喜通过关卡！</p>
+            <div id="knowledgeTip" class="knowledge-tip"></div>
+            <button id="nextLevelBtn" class="modal-btn">下一关</button>
+            <button id="backToLevelsBtn" class="modal-btn secondary">返回关卡</button>
+        </div>
+    </div>
+
+    <!-- 操作引导 -->
+    <div id="tutorialOverlay" class="tutorial-overlay">
+        <div class="tutorial-content">
+            <p id="tutorialText"></p>
+            <button id="tutorialOkBtn" class="tutorial-btn">知道了</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
